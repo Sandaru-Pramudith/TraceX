@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TraceX - Parcel History</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📦 TraceX</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/parcels}">Parcels</a>
+        <a th:href="@{/offices}">Post Offices</a>
+        <a th:href="@{/history}" class="active">History</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="page-title">Parcel History</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Parcel ID</th>
+                <th>Sender → Receiver</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Notes</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="h : ${historyList}">
+                <td><a th:href="@{/parcels/{id}(id=${h.parcel.id})}" th:text="'#' + ${h.parcel.id}"></a></td>
+                <td th:text="${h.parcel.sender} + ' → ' + ${h.parcel.receiver}"></td>
+                <td><span class="badge" th:classappend="'badge-' + ${h.status.toLowerCase()}" th:text="${h.status}"></span></td>
+                <td th:text="${h.location != null ? h.location : '-'}"></td>
+                <td th:text="${h.notes != null ? h.notes : '-'}"></td>
+                <td th:text="${#temporals.format(h.timestamp, 'dd/MM/yyyy HH:mm')}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(historyList)}">
+                <td colspan="6" class="empty-msg">No history records found.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

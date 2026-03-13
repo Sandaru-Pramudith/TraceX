@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TraceX - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📦 TraceX</div>
+    <div class="nav-links">
+        <a th:href="@{/}" class="active">Dashboard</a>
+        <a th:href="@{/parcels}">Parcels</a>
+        <a th:href="@{/offices}">Post Offices</a>
+        <a th:href="@{/history}">History</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="page-title">Dashboard</h1>
+
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+                <div class="stat-number" th:text="${totalParcels}">0</div>
+                <div class="stat-label">Total Parcels</div>
+            </div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <div class="stat-number" th:text="${deliveredParcels}">0</div>
+                <div class="stat-label">Delivered</div>
+            </div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-icon">🚚</div>
+            <div class="stat-info">
+                <div class="stat-number" th:text="${inTransitParcels}">0</div>
+                <div class="stat-label">In Transit</div>
+            </div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-info">
+                <div class="stat-number" th:text="${totalOffices}">0</div>
+                <div class="stat-label">Post Offices</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h2>Recent Parcels</h2>
+            <a th:href="@{/parcels/new}" class="btn btn-primary">+ New Parcel</a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                    <th>Weight</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="parcel : ${recentParcels}">
+                    <td th:text="'#' + ${parcel.id}"></td>
+                    <td th:text="${parcel.sender}"></td>
+                    <td th:text="${parcel.receiver}"></td>
+                    <td th:text="${parcel.weight} + ' kg'"></td>
+                    <td><span class="badge" th:classappend="'badge-' + ${parcel.status.toLowerCase()}" th:text="${parcel.status}"></span></td>
+                    <td><a th:href="@{/parcels/{id}(id=${parcel.id})}" class="btn btn-sm">View</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(recentParcels)}">
+                    <td colspan="6" class="empty-msg">No parcels yet. <a th:href="@{/parcels/new}">Create one!</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

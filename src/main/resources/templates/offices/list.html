@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TraceX - Post Offices</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📦 TraceX</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/parcels}">Parcels</a>
+        <a th:href="@{/offices}" class="active">Post Offices</a>
+        <a th:href="@{/history}">History</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="section-header">
+        <h1 class="page-title">Post Offices</h1>
+        <a th:href="@{/offices/new}" class="btn btn-primary">+ New Office</a>
+    </div>
+
+    <div class="cards-grid">
+        <div class="office-card" th:each="office : ${offices}">
+            <div class="office-icon">🏢</div>
+            <h3 th:text="${office.name}"></h3>
+            <p th:text="${office.address}" class="office-address"></p>
+            <p th:if="${office.contactDetails != null}" th:text="'📞 ' + ${office.contactDetails}" class="office-contact"></p>
+            <p class="office-parcels" th:text="${office.parcels != null ? office.parcels.size() : 0} + ' parcel(s)'"></p>
+            <div class="card-actions">
+                <a th:href="@{/offices/{id}/edit(id=${office.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <form th:action="@{/offices/{id}/delete(id=${office.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this office?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(offices)}" class="empty-msg">No post offices yet.</div>
+    </div>
+</div>
+</body>
+</html>

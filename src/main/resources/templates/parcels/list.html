@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TraceX - Parcels</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📦 TraceX</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/parcels}" class="active">Parcels</a>
+        <a th:href="@{/offices}">Post Offices</a>
+        <a th:href="@{/history}">History</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="section-header">
+        <h1 class="page-title">Parcels</h1>
+        <a th:href="@{/parcels/new}" class="btn btn-primary">+ New Parcel</a>
+    </div>
+
+    <form th:action="@{/parcels}" method="get" class="search-bar">
+        <input type="text" name="search" th:value="${search}" placeholder="Search by sender or receiver..." class="search-input">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        <a th:href="@{/parcels}" class="btn btn-outline" th:if="${search != null}">Clear</a>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sender</th>
+                <th>Receiver</th>
+                <th>Weight (kg)</th>
+                <th>Status</th>
+                <th>Post Office</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="parcel : ${parcels}">
+                <td th:text="'#' + ${parcel.id}"></td>
+                <td th:text="${parcel.sender}"></td>
+                <td th:text="${parcel.receiver}"></td>
+                <td th:text="${parcel.weight}"></td>
+                <td><span class="badge" th:classappend="'badge-' + ${parcel.status.toLowerCase()}" th:text="${parcel.status}"></span></td>
+                <td th:text="${parcel.postOffice != null ? parcel.postOffice.name : '-'}"></td>
+                <td th:text="${#temporals.format(parcel.createdAt, 'dd/MM/yyyy')}"></td>
+                <td class="actions">
+                    <a th:href="@{/parcels/{id}(id=${parcel.id})}" class="btn btn-sm">View</a>
+                    <a th:href="@{/parcels/{id}/edit(id=${parcel.id})}" class="btn btn-sm btn-warning">Edit</a>
+                    <form th:action="@{/parcels/{id}/delete(id=${parcel.id})}" method="post" style="display:inline"
+                          onsubmit="return confirm('Delete this parcel?')">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(parcels)}">
+                <td colspan="8" class="empty-msg">No parcels found.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
