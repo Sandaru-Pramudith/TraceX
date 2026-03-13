@@ -9,7 +9,7 @@
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-Frontend-green?style=for-the-badge)
 ![Maven](https://img.shields.io/badge/Maven-Build-red?style=for-the-badge&logo=apachemaven)
 
-A full-stack web application to digitize and streamline parcel tracking and post office management.
+A full stack web application to digitize and streamline parcel tracking and post office management.
 
 </div>
 
@@ -17,7 +17,7 @@ A full-stack web application to digitize and streamline parcel tracking and post
 
 ## 📌 Overview
 
-**TraceX** is a Spring Boot MVC web application that allows post offices to manage parcels, track delivery status in real time, maintain parcel history, and manage post office records — all through a clean, intuitive web interface.
+**TraceX** is a Spring Boot MVC web application that allows post offices to manage parcels, track delivery status in real time, maintain parcel history, and manage post office records all through a clean, intuitive web interface.
 
 ---
 
